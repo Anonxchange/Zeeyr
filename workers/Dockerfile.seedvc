@@ -1,0 +1,14 @@
+FROM python:3.10-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg git build-essential libsndfile1 && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 https://github.com/Plachtaa/seed-vc /opt/seed-vc
+RUN pip install --no-cache-dir torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cu121
+COPY requirements-seedvc.txt /app/
+RUN pip install --no-cache-dir -r /app/requirements-seedvc.txt "setuptools<81"
+COPY seed_vc_ws_server.py /app/
+# Fail the build now if an import is missing
+RUN cd /opt/seed-vc && python -c "import seed_vc_wrapper, resemblyzer"
+ENV SEED_VC_REPO_DIR=/opt/seed-vc HF_HOME=/workspace/hf PORT=8010
+# Model downloads land here; attach a volume at /workspace to keep them
+WORKDIR /workspace
+EXPOSE 8010
+CMD ["python", "/app/seed_vc_ws_server.py"]

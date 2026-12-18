@@ -1,0 +1,4 @@
+# torch and torchaudio are installed in Dockerfile.rvc
+rvc-python==0.1.5
+websockets>=13.0
+uvicorn[standard]

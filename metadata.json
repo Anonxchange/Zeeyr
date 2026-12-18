@@ -1,0 +1,6 @@
+{
+  "name": "RelayTone",
+  "description": "Low-cost staff calling and shared SMS workspace powered by the owner's cloned voice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
